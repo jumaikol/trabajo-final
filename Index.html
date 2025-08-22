@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>TechNova Systems</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #0f172a;
+      color: white;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    header {
+      position: relative;
+      background-image: url('https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1600&q=80');
+      background-size: cover;
+      background-position: center;
+      height: 500px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+    }
+    header::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.65);
+      z-index: 0;
+    }
+    header h1 {
+      position: relative;
+      font-size: 3rem;
+      color: #38bdf8;
+      padding: 20px 40px;
+      background: rgba(0, 0, 0, 0.6);
+      border-radius: 12px;
+      box-shadow: 0 0 15px rgba(56, 223, 248, 0.7);
+      max-width: 90%;
+      z-index: 1;
+    }
+    nav {
+      background-color: #1e293b;
+      display: flex;
+      justify-content: center;
+      padding: 15px 0;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.5);
+    }
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin: 0 25px;
+      font-weight: 700;
+      font-size: 1.1rem;
+      padding: 8px 15px;
+      border-radius: 8px;
+      transition: background-color 0.3s, color 0.3s;
+    }
+    nav a:hover,
+    nav a:focus {
+      background-color: #38bdf8;
+      color: #0f172a;
+      outline: none;
+    }
+
+    /* Nueva sección de presentación */
+    .presentacion {
+      max-width: 900px;
+      margin: 40px auto 60px;
+      padding: 30px 20px;
+      background: rgba(30, 41, 59, 0.85);
+      border-radius: 16px;
+      box-shadow: 0 0 20px rgba(56, 223, 248, 0.7);
+      color: #cbd5e1;
+    }
+    .presentacion h2 {
+      color: #38bdf8;
+      margin-bottom: 15px;
+      font-size: 2rem;
+      text-align: center;
+      text-shadow: 0 0 8px #38bdf8;
+    }
+    .presentacion p {
+      font-size: 1.1rem;
+      line-height: 1.7;
+      margin-bottom: 25px;
+      text-align: justify;
+    }
+
+    .contenido {
+      padding: 0 20px 50px;
+      max-width: 1200px;
+      margin: 0 auto 60px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 40px;
+    }
+    .servicio {
+      background-color: #1e293b;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+    }
+    .servicio:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 12px 30px rgba(56, 223, 248, 0.7);
+    }
+    .servicio img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      border-bottom: 3px solid #38bdf8;
+      transition: transform 0.3s ease;
+    }
+    .servicio:hover img {
+      transform: scale(1.05);
+    }
+    .servicio-content {
+      padding: 25px 20px;
+      flex-grow: 1;
+      display: flex;
+      flex-direction: column;
+    }
+    .servicio h2 {
+      font-size: 1.7rem;
+      color: #38bdf8;
+      margin-bottom: 15px;
+      background: rgba(0,0,0,0.5);
+      padding: 8px 12px;
+      border-radius: 10px;
+      align-self: flex-start;
+      box-shadow: 0 0 10px rgba(56, 223, 248, 0.6);
+    }
+    .servicio p {
+      flex-grow: 1;
+      font-size: 1rem;
+      line-height: 1.6;
+      margin-bottom: 20px;
+      color: #d1d5db;
+    }
+    .servicio a {
+      align-self: center;
+      background-color: #38bdf8;
+      color: #0f172a;
+      font-weight: 700;
+      padding: 12px 25px;
+      border-radius: 10px;
+      text-decoration: none;
+      box-shadow: 0 0 15px rgba(56, 223, 248, 0.7);
+      transition: background-color 0.3s ease;
+    }
+    .servicio a:hover,
+    .servicio a:focus {
+      background-color: #0ea5e9;
+      color: white;
+      outline: none;
+    }
+    footer {
+      background-color: #0f172a;
+      color: #94a3b8;
+      text-align: center;
+      padding: 30px 10px;
+      font-size: 14px;
+      margin-top: auto;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.05);
+    }
+    @media (max-width: 480px) {
+      header h1 {
+        font-size: 2rem;
+        padding: 15px 25px;
+      }
+      nav a {
+        margin: 0 10px;
+        font-size: 1rem;
+        padding: 8px 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+<header>
+  <h1>Bienvenido a TechNova Systems</h1>
+</header>
+<nav>
+  <a href="index.html">Inicio</a>
+  <a href="servidores.html">Servidores</a>
+  <a href="seguridad.html">Seguridad</a>
+  <a href="redes.html">Redes Corporativas</a>
+</nav>
+
+<!-- NUEVA SECCIÓN -->
+<section class="presentacion" aria-label="Presentación de la empresa">
+  <h2>¿Quiénes somos?</h2>
+  <p>TechNova Systems es una empresa líder en soluciones tecnológicas que se especializa en la administración de servidores, virtualización, seguridad informática y diseño de redes corporativas. Nuestra misión es impulsar el crecimiento de nuestros clientes mediante tecnología innovadora y confiable.</p>
+
+  <h2>¿Qué hacemos?</h2>
+  <p>Ofrecemos servicios personalizados que incluyen la implementación y mantenimiento de infraestructura tecnológica, auditorías de seguridad, consultoría en redes, y soporte técnico especializado para asegurar que tu empresa esté siempre conectada y protegida.</p>
+</section>
+
+<section class="contenido">
+  <div class="servicio" tabindex="0" role="button" aria-pressed="false">
+    <img src="https://images.unsplash.com/photo-1556157382-97eda2d62296?auto=format&fit=crop&w=400&q=80" alt="Servidores y Virtualización" />
+    <div class="servicio-content">
+      <h2>Servidores y Virtualización</h2>
+      <p>Implementamos servidores físicos y virtuales con alta disponibilidad para potenciar el rendimiento de tu empresa.</p>
+      <a href="servidores.html">Ver más</a>
+    </div>
+  </div>
+  <div class="servicio" tabindex="0" role="button" aria-pressed="false">
+    <img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=400&q=80" alt="Seguridad Informática" />
+    <div class="servicio-content">
+      <h2>Seguridad Informática</h2>
+      <p>Protege tus datos críticos con nuestras soluciones avanzadas de ciberseguridad y auditoría digital.</p>
+      <a href="seguridad.html">Ver más</a>
+    </div>
+  </div>
+  <div class="servicio" tabindex="0" role="button" aria-pressed="false">
+    <img src="https://images.unsplash.com/photo-1496307042754-b4aa456c4a2d?auto=format&fit=crop&w=600&q=80" alt="Redes Corporativas" />
+    <div class="servicio-content">
+      <h2>Redes Corporativas</h2>
+      <p>Diseñamos y gestionamos redes eficientes para empresas, asegurando conectividad estable y segura.</p>
+      <a href="redes.html">Ver más</a>
+    </div>
+  </div>
+</section>
+<footer>
+  <p>&copy; 2025 TechNova Systems | Soluciones tecnológicas para tu empresa</p>
+</footer>
+</body>
+</html>
